@@ -93,6 +93,8 @@ const STATIC_FILES: &[(&str, &str, &str)] = &[
     ("/", "index.html", "text/html; charset=utf-8"),
     ("/index.html", "index.html", "text/html; charset=utf-8"),
     ("/facebook.html", "facebook.html", "text/html; charset=utf-8"),
+    // AI チャット(PC・スマホの AI、メールのワンタイムパスワードでログイン)
+    ("/ai.html", "ai.html", "text/html; charset=utf-8"),
     // 2026-08-27新設: クロスオリジンiframeサンドボックス保管庫
     // (`vault.html`)。単体で完結する静的ページで、GitHubトークン等の
     // 復号・外部API呼び出しをこのページ内だけで行い、親ページ
@@ -3793,6 +3795,7 @@ async fn main() {
         app = app.at("/openenglish.AiGate/Status", post(handler_fn(move |req, _p| async move { ai_gate::status(req).await })));
         app = app.at("/openenglish.AiGate/Translate", post(handler_fn(move |req, _p| async move { ai_gate::forward(req, "Translate").await })));
         app = app.at("/openenglish.AiGate/Generate", post(handler_fn(move |req, _p| async move { ai_gate::forward(req, "Generate").await })));
+        app = app.at("/openenglish.AiGate/Chat", post(handler_fn(move |req, _p| async move { ai_gate::chat(req).await })));
         app = app.at("/openenglish.AiGate/Ocr", post(handler_fn(move |req, _p| async move { ai_gate::forward(req, "Ocr").await })));
         app = app.at("/openenglish.Auth/RequestOtp", post(handler_fn(move |req, _p| async move { auth_request_otp(req).await })));
         app = app.at("/openenglish.Auth/RequestSmsOtp", post(handler_fn(move |req, _p| async move { auth_request_sms_otp(req).await })));

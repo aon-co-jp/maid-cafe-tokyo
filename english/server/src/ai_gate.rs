@@ -438,6 +438,76 @@ pub async fn forward(req: Request, method: &'static str) -> Response {
     out
 }
 
+/// open-gtr の振り分け役(PC・スマホの AI)。同じ VPS の中だけで待ち受けている。
+const ROUTER: &str = "http://127.0.0.1:4609/v1/chat/completions";
+const CHAT_MAX_CHARS: usize = 2000;
+const CHAT_HISTORY: usize = 6;
+
+/// 利用者の入力から振り分け役へ送る本文を作る。役割は user / assistant だけ、長さと件数に上限。
+pub fn chat_payload(input: &serde_json::Value) -> Option<serde_json::Value> {
+    let cut = |s: &str| s.chars().take(CHAT_MAX_CHARS).collect::<String>();
+    let message = input.get("message")?.as_str()?.trim();
+    if message.is_empty() {
+        return None;
+    }
+    let history = input.get("history").and_then(|h| h.as_array()).cloned().unwrap_or_default();
+    let mut messages: Vec<serde_json::Value> = history
+        .iter()
+        .skip(history.len().saturating_sub(CHAT_HISTORY))
+        .filter_map(|m| {
+            let role = m.get("role")?.as_str().filter(|r| *r == "user" || *r == "assistant")?;
+            Some(serde_json::json!({"role": role, "content": cut(m.get("content")?.as_str()?)}))
+        })
+        .collect();
+    messages.push(serde_json::json!({"role": "user", "content": cut(message)}));
+    Some(serde_json::json!({"model": "default", "messages": messages, "max_tokens": 700, "gtr_strong": true}))
+}
+
+/// 本人(`AI_GATE_OWNER_EMAILS`、カンマ区切り)だけが、本人専用の端末も使える。
+fn is_owner(email: &str) -> bool {
+    std::env::var("AI_GATE_OWNER_EMAILS").unwrap_or_default().split(',').any(|o| !o.trim().is_empty() && o.trim().eq_ignore_ascii_case(email))
+}
+
+/// `POST /openenglish.AiGate/Chat` `{"message","history":[{"role","content"}]}` → `{"reply"}`(ログイン必須)。
+pub async fn chat(req: Request) -> Response {
+    let email = match require_token(&req) {
+        Ok(e) => e,
+        Err(r) => return r,
+    };
+    let input = match read_body(req).await.and_then(|b| read_json(&b)) {
+        Ok(v) => v,
+        Err(r) => return r,
+    };
+    let Some(payload) = chat_payload(&input) else {
+        return json(StatusCode::BAD_REQUEST, serde_json::json!({"error": "message is empty / メッセージがありません"}));
+    };
+    let _permit = match admit().await {
+        Ok(p) => p,
+        Err(r) => return r,
+    };
+    let unavailable = || json(StatusCode::BAD_GATEWAY, serde_json::json!({"error": "PC・スマホの AI は今は使えません。時間外か停止中です。/ The AI is not available right now."}));
+    let Ok(client) = reqwest::Client::builder().timeout(Duration::from_secs(180)).build() else {
+        return unavailable();
+    };
+    let sent = client
+        .post(ROUTER)
+        .header("content-type", "application/json")
+        .header("x-gtr-owner", if is_owner(&email) { "1" } else { "0" })
+        .body(payload.to_string())
+        .send()
+        .await;
+    let Ok(r) = sent else { return unavailable() };
+    if !r.status().is_success() {
+        return unavailable();
+    }
+    let Ok(bytes) = r.bytes().await else { return unavailable() };
+    let reply = serde_json::from_slice::<serde_json::Value>(&bytes).ok().and_then(|v| v["choices"][0]["message"]["content"].as_str().map(str::to_string));
+    match reply {
+        Some(reply) => json(StatusCode::OK, serde_json::json!({"reply": reply})),
+        None => unavailable(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -460,6 +530,19 @@ mod tests {
         assert_eq!(next_limit(4, Some(900), true, 1000, &l()), 4);
         assert_eq!(next_limit(2, Some(900), false, 1000, &l()), 2);
         assert_eq!(next_limit(3, Some(500), true, 90_000, &l()), 2);
+    }
+
+    #[test]
+    fn chat_payload_keeps_only_safe_roles_and_sizes() {
+        let history: Vec<_> = (0..10).map(|i| serde_json::json!({"role": "user", "content": i.to_string()})).collect();
+        let mut history = history;
+        history.push(serde_json::json!({"role": "system", "content": "x"}));
+        let p = chat_payload(&serde_json::json!({"message": "あ".repeat(3000), "history": history})).unwrap();
+        let m = p["messages"].as_array().unwrap();
+        assert_eq!(m.len(), CHAT_HISTORY);
+        assert!(m.iter().all(|x| x["role"] == "user"));
+        assert_eq!(m.last().unwrap()["content"].as_str().unwrap().chars().count(), CHAT_MAX_CHARS);
+        assert!(chat_payload(&serde_json::json!({"message": "  "})).is_none());
     }
 
     #[test]
