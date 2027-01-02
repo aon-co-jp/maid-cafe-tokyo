@@ -47388,3 +47388,120 @@ Tags: `Philippines` `2027-01`
 
 - (no items / 記事なし)
 
+
+## アーカイブ日 / Archived on 2027-01-02
+
+### Afghanistan (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Afghanistan (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Iran (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Iran (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Afghanistan (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Afghanistan (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Switzerland (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Switzerland (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Tajikistan (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Tajikistan (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Russia (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Russia (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Ukraine (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Ukraine (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### France (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `France (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Egypt (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Egypt (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Switzerland (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Switzerland (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Egypt (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Egypt (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Iran (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Iran (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Ukraine (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Ukraine (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Italy (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Italy (English)` `2027-01`
+
+- (no items / 記事なし)
+
+### Tajikistan (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Tajikistan (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Italy (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Italy (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Austria (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Austria (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### Russia (Japanese)(検索日時 / searched at: 2027-01-01)
+
+Tags: `Russia (Japanese)` `2027-01`
+
+- (no items / 記事なし)
+
+### France (English)(検索日時 / searched at: 2027-01-01)
+
+Tags: `France (English)` `2027-01`
+
+- (no items / 記事なし)
+
