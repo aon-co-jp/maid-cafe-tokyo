@@ -685,7 +685,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 3.0.6",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -2455,7 +2455,7 @@ dependencies = [
  "hyper",
  "open-runo-connect-core",
  "prost-reflect",
- "rust-json 0.1.0 (git+https://github.com/aon-co-jp/RS-JSON)",
+ "rust-json",
  "serde_json",
  "tokio",
 ]
@@ -2627,7 +2627,7 @@ dependencies = [
  "poem",
  "prost-reflect",
  "reqwest",
- "rust-json 0.1.0 (git+https://github.com/aon-co-jp/RS-JSON)",
+ "rust-json",
  "schemars",
  "serde",
  "serde_json",
@@ -3749,6 +3749,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rjson"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "rkyv"
 version = "0.8.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3823,11 +3832,11 @@ dependencies = [
  "open-runo-poem-compat",
  "opencuda-core",
  "reqwest",
+ "rjson",
  "rrd-compute",
  "rrd-core",
  "rrd-render",
  "rrd-tune",
- "rust-json 0.1.0",
  "scraper",
  "serde",
  "serde_json",
@@ -3872,15 +3881,6 @@ checksum = "091dca2e1d6fd3098417b5ec88e77e80d1ba5945750943419dc976858082c296"
 dependencies = [
  "rustc-hash 1.1.0",
  "spirv",
-]
-
-[[package]]
-name = "rust-json"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -4210,9 +4210,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.151"
+version = "1.0.158"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+checksum = "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a"
 dependencies = [
  "itoa",
  "memchr",
